@@ -10,5 +10,15 @@
         }
       ]
     }
-  ]
+  ],
+  "project": {
+    "emails/welcome.tsx": "export default function Welcome() {\n  return <Html><Text>Welcome aboard, friend</Text></Html>;\n}\n",
+    "package.json": "{\n  \"name\": \"fixture\",\n  \"private\": true,\n  \"dependencies\": {\n    \"@react-email/components\": \"0.5.0\",\n    \"react\": \"19.2.0\"\n  },\n  \"devDependencies\": {\n    \"react-email\": \"4.2.0\"\n  }\n}\n"
+  },
+  "production": {
+    "out/welcome.html": "<!doctype html><table><tr><td><p>Welcome aboard, friend</p></td></tr></table>\n"
+  },
+  "rendered": {
+    "index.html": "<table><tr><td><p id=\"text\">Welcome aboard, friend</p></td></tr></table>\n"
+  }
 }
