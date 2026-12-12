@@ -1,0 +1,70 @@
+{
+  "id": "email",
+  "name": "Email (React Email and MJML)",
+  "version": "1.0.0",
+  "tier": 2,
+  "auxiliary": true,
+  "description": "Email templates with React Email or MJML, previewed in their dev servers.",
+  "detect": {
+    "files": [
+      "emails/**/*.{tsx,jsx}",
+      "**/*.mjml"
+    ],
+    "deps": [
+      "@react-email/components",
+      "react-email",
+      "mjml"
+    ],
+    "weights": {
+      "file": 0.3,
+      "dep": 0.5
+    }
+  },
+  "devServer": {
+    "command": "npx email dev --port 3001",
+    "url": "http://localhost:3001",
+    "alternatives": [
+      {
+        "when": "**/*.mjml",
+        "command": "npx --yes mjml --watch emails/*.mjml -o dist-email/",
+        "url": "http://localhost:3001"
+      }
+    ]
+  },
+  "mapping": [
+    {
+      "kind": "devtools",
+      "hook": "react-owner"
+    },
+    {
+      "kind": "search"
+    }
+  ],
+  "components": {
+    "globs": [
+      "emails/**/*.{tsx,jsx,mjml}"
+    ],
+    "exclude": [],
+    "kind": "email-template"
+  },
+  "styling": [
+    {
+      "glob": "*.{tsx,jsx}",
+      "kind": "inline"
+    },
+    {
+      "glob": "*.mjml",
+      "kind": "template-class"
+    }
+  ],
+  "stripCheck": {
+    "build": [
+      "npx email export"
+    ],
+    "outputGlobs": [
+      "out/**/*.html",
+      "dist-email/**/*.html"
+    ]
+  },
+  "editRulesFile": "skills/email-design/SKILL.md"
+}

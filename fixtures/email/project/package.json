@@ -1,0 +1,11 @@
+{
+  "name": "fixture",
+  "private": true,
+  "dependencies": {
+    "@react-email/components": "0.5.0",
+    "react": "19.2.0"
+  },
+  "devDependencies": {
+    "react-email": "4.2.0"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "adapter": "email",
+  "pages": [
+    {
+      "html": "rendered/index.html",
+      "clicks": [
+        {
+          "id": "text",
+          "expect": "emails/welcome.tsx:2"
+        }
+      ]
+    }
+  ]
+}
